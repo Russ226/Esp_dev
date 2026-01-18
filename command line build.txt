@@ -1,0 +1,14 @@
+Open:
+	 ESP-IDF Command Prompt
+
+go to proj location 
+
+configure project
+	>idf.py set-target esp32
+	>idf.py menuconfig
+	
+build project:
+	>idf.py -p PORT flash
+
+serial monitor:
+	>idf.py -p PORT monitor
