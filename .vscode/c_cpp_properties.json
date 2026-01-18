@@ -4,7 +4,16 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${vcpkgRoot}/x64-windows/include"
+                "${vcpkgRoot}/x64-windows/include",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components/esp_driver_ledc/include",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components/esp_common/include",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components/freertos/FreeRTOS-Kernel/include",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components/esp_hw_support/include",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components/hal/include",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components/freertos/config/include/freertos",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components/soc/esp32/include",
+                "C:/Espressif/frameworks/esp-idf-v5.5.2/components"
             ],
             "defines": [
                 "_DEBUG",

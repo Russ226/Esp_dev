@@ -7,7 +7,8 @@ configure project
 	>idf.py set-target esp32
 	>idf.py menuconfig
 	
-build project:
+build and upload project:
+	>idf.py build
 	>idf.py -p PORT flash
 
 serial monitor:
