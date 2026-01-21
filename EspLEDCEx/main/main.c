@@ -8,9 +8,10 @@
 #define LEDC_CHANNEL LEDC_CHANNEL_0
 #define LEDC_TIMER LEDC_TIMER_0
 #define LEDC_MODE LEDC_LOW_SPEED_MODE
-#define LEDC_DUTY_RES LEDC_TIMER_8_BIT 
+#define LEDC_DUTY_RES LEDC_TIMER_10_BIT 
 #define LEDC_FREQUENCY 4000            
-
+#define DELAY_1 2
+#define DELAY_0 1
 void app_main(void)
 {
      // Configure LEDC timer
@@ -35,17 +36,17 @@ void app_main(void)
     // Fading loop
     while (1) {
         // Fade in
-        for (int duty = 0; duty <= 256; duty += 1) {
+        for (int duty = 0; duty <= 1024; duty += 1) {
             ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, duty);
             ledc_update_duty(LEDC_MODE, LEDC_CHANNEL);
-            vTaskDelay(20 / portTICK_PERIOD_MS);
+            vTaskDelay(DELAY_1 / portTICK_PERIOD_MS);
             printf("LED duty cycle: %d\n", duty);
         }
         // Fade out
-        for (int duty = 256; duty >= 0; duty -= 1) {
+        for (int duty = 1024; duty >= 0; duty -= 1) {
             ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, duty);
             ledc_update_duty(LEDC_MODE, LEDC_CHANNEL);
-            vTaskDelay(20 / portTICK_PERIOD_MS);
+            vTaskDelay(DELAY_0 / portTICK_PERIOD_MS);
             printf("LED duty cycle: %d\n", duty);
         }
     }
